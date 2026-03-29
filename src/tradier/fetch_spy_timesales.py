@@ -13,7 +13,7 @@ def main():
         tradier_acct = tradier_acct or os.getenv("tradier_acct")
         tradier_token = tradier_token or os.getenv("tradier_token")
     tradier = Tradier(tradier_acct, tradier_token, is_paper=True)
-    start_date="2025-10-31"
+    start_date="2020-10-31"
     end_date="2025-11-29"
     data = tradier.market.get_timesales(
         "SPY",
