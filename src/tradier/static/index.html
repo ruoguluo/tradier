@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tradier Algo Trading Dashboard — Manage strategies, run backtests, and track trading performance">
+  <meta property="og:title" content="Tradier Dashboard">
+  <meta property="og:description" content="Premium algo trading dashboard — backtest strategies, compare performance, and trade live on Tradier.">
+  <meta property="og:type" content="website">
+  <title>Tradier Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M16 6l4 10h-3v10h-2V16h-3z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ===== Top Navigation ===== -->
+  <nav class="top-nav" id="top-nav">
+    <div class="nav-logo">
+      <div class="logo-icon">⚡</div>
+      <span>Tradier</span>
+    </div>
+
+    <!-- Hamburger (mobile only) -->
+    <button class="hamburger" id="hamburger-btn" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <div class="nav-tabs" id="nav-tabs">
+      <div class="nav-tab-indicator" id="nav-tab-indicator"></div>
+      <button class="nav-tab active" data-tab="dashboard" id="tab-dashboard">Dashboard</button>
+      <button class="nav-tab" data-tab="market-data" id="tab-market-data">Market Data</button>
+      <button class="nav-tab" data-tab="strategies" id="tab-strategies">Strategies</button>
+      <button class="nav-tab" data-tab="backtests" id="tab-backtests">Backtests</button>
+      <button class="nav-tab" data-tab="performance" id="tab-performance">Performance</button>
+      <button class="nav-tab" data-tab="settings" id="tab-settings">Settings</button>
+    </div>
+
+    <div class="nav-status">
+      <div class="status-badge idle" id="engine-status-badge">
+        <span class="pulse"></span>
+        <span id="engine-status-text">Idle</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== Mobile Drawer ===== -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <div class="drawer" id="drawer">
+    <div class="drawer-header">
+      <div class="nav-logo">
+        <div class="logo-icon">⚡</div>
+        <span>Tradier</span>
+      </div>
+      <button class="drawer-close" id="drawer-close">&times;</button>
+    </div>
+    <div class="drawer-links">
+      <button class="drawer-link active" data-tab="dashboard">📊 Dashboard</button>
+      <button class="drawer-link" data-tab="market-data">📡 Market Data</button>
+      <button class="drawer-link" data-tab="strategies">🧠 Strategies</button>
+      <button class="drawer-link" data-tab="backtests">🧪 Backtests</button>
+      <button class="drawer-link" data-tab="performance">📈 Performance</button>
+      <button class="drawer-link" data-tab="settings">⚙️ Settings</button>
+    </div>
+  </div>
+
+  <!-- ===== Main Content ===== -->
+  <main class="main-content">
+
+    <!-- ========== DASHBOARD TAB ========== -->
+    <div class="tab-content active" id="view-dashboard">
+
+      <!-- Metrics Row -->
+      <div class="metrics-grid" id="dashboard-metrics">
+        <div class="metric-card" id="metric-balance">
+          <div class="metric-label">Total Balance</div>
+          <div class="metric-value" id="val-balance" data-animate>—</div>
+        </div>
+        <div class="metric-card" id="metric-buying-power">
+          <div class="metric-label">Buying Power</div>
+          <div class="metric-value" id="val-buying-power" data-animate>—</div>
+        </div>
+        <div class="metric-card" id="metric-positions">
+          <div class="metric-label">Open Positions</div>
+          <div class="metric-value" id="val-positions">0</div>
+        </div>
+        <div class="metric-card" id="metric-total-pnl">
+          <div class="metric-label">Total P&L</div>
+          <div class="metric-value" id="val-total-pnl" data-animate>—</div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+
+        <!-- Trading Controls -->
+        <div class="card full-width" id="trading-controls-card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Trading Controls</div>
+              <div class="card-subtitle">Start or stop paper / live trading</div>
+            </div>
+          </div>
+          <div class="trading-controls">
+            <div class="form-group">
+              <label class="form-label" for="ctrl-mode">Mode</label>
+              <select class="form-select" id="ctrl-mode">
+                <option value="paper">Paper Trading</option>
+                <option value="live">Live Trading</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ctrl-strategy">Strategy</label>
+              <select class="form-select" id="ctrl-strategy"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ctrl-symbol">Symbol</label>
+              <input class="form-input" id="ctrl-symbol" value="SPY" placeholder="e.g. SPY">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ctrl-interval">Interval (s)</label>
+              <input class="form-input" id="ctrl-interval" type="number" value="300" min="10">
+            </div>
+            <div class="form-group" style="align-self: flex-end;">
+              <button class="btn btn-success btn-lg" id="btn-start-trading">▶ Start Trading</button>
+            </div>
+            <div class="form-group" style="align-self: flex-end;">
+              <button class="btn btn-danger btn-lg" id="btn-stop-trading" disabled>■ Stop</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Positions -->
+        <div class="card full-width" id="positions-card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Open Positions</div>
+              <div class="card-subtitle">Current holdings from your broker account</div>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="btn-refresh-positions">↻ Refresh</button>
+          </div>
+          <div id="positions-container">
+            <div class="empty-state">
+              <div class="empty-icon">📊</div>
+              <div class="empty-title">No positions</div>
+              <div class="empty-desc">Start trading to see your open positions here.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Trades -->
+        <div class="card full-width" id="trades-card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Recent Trades</div>
+              <div class="card-subtitle">Latest executed trades</div>
+            </div>
+          </div>
+          <div id="trades-container">
+            <div class="empty-state">
+              <div class="empty-icon">📋</div>
+              <div class="empty-title">No trades yet</div>
+              <div class="empty-desc">Trade history will appear here once you start trading.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========== STRATEGIES TAB ========== -->
+    <div class="tab-content" id="view-strategies">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Strategies</h1>
+          <p class="section-description">Configure and manage your trading strategies</p>
+        </div>
+      </div>
+      <div class="strategies-grid" id="strategies-grid"></div>
+    </div>
+
+    <!-- ========== BACKTESTS TAB ========== -->
+    <div class="tab-content" id="view-backtests">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Backtests</h1>
+          <p class="section-description">Test strategies against historical data</p>
+        </div>
+      </div>
+
+      <!-- Run Backtest Form -->
+      <div class="card" id="backtest-form-card">
+        <div class="card-header">
+          <div class="card-title">Run New Backtest</div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="bt-strategy">Strategy</label>
+            <select class="form-select" id="bt-strategy"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="bt-symbol">Symbol</label>
+            <input class="form-input" id="bt-symbol" value="SPY" placeholder="e.g. SPY">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="bt-days">Days</label>
+            <input class="form-input" id="bt-days" type="number" value="30" min="5">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="bt-capital">Capital ($)</label>
+            <input class="form-input" id="bt-capital" type="number" value="100000" min="1000" step="1000">
+          </div>
+          <div class="form-group" style="align-self: flex-end;">
+            <button class="btn btn-primary btn-lg" id="btn-run-backtest">🚀 Run Backtest</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compare All Strategies -->
+      <div class="card" style="margin-top: 20px;" id="compare-form-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">⚡ Compare All Strategies</div>
+            <div class="card-subtitle">Fetch data once, test every strategy — side by side</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="cmp-symbol">Symbol</label>
+            <input class="form-input" id="cmp-symbol" value="SPY" placeholder="e.g. SPY">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cmp-days">Days</label>
+            <input class="form-input" id="cmp-days" type="number" value="30" min="5">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cmp-capital">Capital ($)</label>
+            <input class="form-input" id="cmp-capital" type="number" value="100000" min="1000" step="1000">
+          </div>
+          <div class="form-group" style="align-self: flex-end;">
+            <button class="btn btn-primary btn-lg" id="btn-compare-all" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">⚡ Compare All</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compare Results Panel (hidden until compare runs) -->
+      <div class="compare-result-panel" id="compare-result-panel">
+
+        <!-- Best Strategy Callout -->
+        <div class="best-strategy-callout" id="best-strategy-callout"></div>
+
+        <div class="card-header" style="margin-top: 16px;">
+          <div class="card-title" id="compare-title">Comparison Results</div>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Strategy</th>
+                <th>Return</th>
+                <th>Final Capital</th>
+                <th>Trades</th>
+                <th>Win Rate</th>
+                <th>Profit Factor</th>
+                <th>Sharpe</th>
+                <th>Max DD</th>
+                <th>Avg Win</th>
+                <th>Avg Loss</th>
+              </tr>
+            </thead>
+            <tbody id="compare-table-body"></tbody>
+          </table>
+        </div>
+
+        <!-- Compare Bar Chart -->
+        <div class="card" style="margin-top: 20px;">
+          <div class="card-header">
+            <div class="card-title">Strategy Comparison</div>
+          </div>
+          <div class="chart-container" style="height: 320px;">
+            <canvas id="compare-bar-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Compare Equity Curve Overlay -->
+        <div class="card" style="margin-top: 20px;">
+          <div class="card-header">
+            <div class="card-title">Equity Curves Overlay</div>
+          </div>
+          <div class="chart-container" style="height: 380px;">
+            <canvas id="compare-equity-chart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Backtest Result Panel (hidden until a backtest runs) -->
+      <div class="backtest-result-panel" id="backtest-result-panel">
+        <div class="metrics-grid" id="bt-result-metrics"></div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Equity Curve</div>
+          </div>
+          <div class="chart-container">
+            <canvas id="bt-equity-chart"></canvas>
+          </div>
+        </div>
+        <div class="card" style="margin-top: 16px;">
+          <div class="card-header">
+            <div class="card-title">Trade Log</div>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Side</th>
+                  <th>Qty</th>
+                  <th>Price</th>
+                  <th>P&L</th>
+                </tr>
+              </thead>
+              <tbody id="bt-trades-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Saved Backtests -->
+      <div style="margin-top: 32px;">
+        <div class="section-header">
+          <div class="card-title">Saved Backtests</div>
+          <button class="btn btn-ghost btn-sm" id="btn-refresh-backtests">↻ Refresh</button>
+        </div>
+        <div class="backtest-history-grid" id="backtest-history-grid">
+          <div class="empty-state">
+            <div class="empty-icon">🧪</div>
+            <div class="empty-title">No backtests saved</div>
+            <div class="empty-desc">Run a backtest above to generate results.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== PERFORMANCE TAB ========== -->
+    <div class="tab-content" id="view-performance">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Performance</h1>
+          <p class="section-description">Track your trading performance over time</p>
+        </div>
+      </div>
+
+      <div class="metrics-grid" id="perf-metrics">
+        <div class="metric-card">
+          <div class="metric-label">Total Trades</div>
+          <div class="metric-value" id="perf-total-trades">0</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Win Rate</div>
+          <div class="metric-value" id="perf-win-rate">—</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Total P&L</div>
+          <div class="metric-value" id="perf-total-pnl">—</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Winning Trades</div>
+          <div class="metric-value positive" id="perf-winning">0</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Losing Trades</div>
+          <div class="metric-value negative" id="perf-losing">0</div>
+        </div>
+      </div>
+
+      <!-- Trade History -->
+      <div class="card" style="margin-top: 20px;">
+        <div class="card-header">
+          <div class="card-title">Trade History</div>
+        </div>
+        <div id="perf-trades-container">
+          <div class="empty-state">
+            <div class="empty-icon">📈</div>
+            <div class="empty-title">No trades recorded</div>
+            <div class="empty-desc">Trade history will appear here after executing trades.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== MARKET DATA TAB ========== -->
+    <div class="tab-content" id="view-market-data">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Market Data</h1>
+          <p class="section-description">Fetch and download OHLCV candle bars from Tradier</p>
+        </div>
+      </div>
+
+      <!-- Fetch Form -->
+      <div class="card" id="market-data-form-card">
+        <div class="card-header">
+          <div class="card-title">Fetch Candle Data</div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="md-symbol">Symbol</label>
+            <input class="form-input" id="md-symbol" value="SPY" placeholder="e.g. SPY, QQQ, AAPL">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="md-interval">Interval</label>
+            <select class="form-select" id="md-interval">
+              <option value="1min">1 Minute</option>
+              <option value="5min" selected>5 Minutes</option>
+              <option value="daily">Daily</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="md-days">Lookback Days</label>
+            <input class="form-input" id="md-days" type="number" value="5" min="1" max="365">
+          </div>
+          <div class="form-group" style="align-self: flex-end;">
+            <button class="btn btn-primary btn-lg" id="btn-fetch-data">📡 Fetch Data</button>
+          </div>
+          <div class="form-group" style="align-self: flex-end;">
+            <button class="btn btn-secondary btn-lg" id="btn-download-csv" disabled>⬇ Download CSV</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data Summary -->
+      <div class="metrics-grid" id="md-summary" style="margin-top: 20px; display: none;">
+        <div class="metric-card">
+          <div class="metric-label">Symbol</div>
+          <div class="metric-value" id="md-val-symbol">—</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Bars Loaded</div>
+          <div class="metric-value" id="md-val-bars">0</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Latest Close</div>
+          <div class="metric-value" id="md-val-close">—</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Range (H / L)</div>
+          <div class="metric-value" id="md-val-range" style="font-size: 1rem;">—</div>
+        </div>
+      </div>
+
+      <!-- Candlestick Chart -->
+      <div class="card" style="margin-top: 20px; display: none;" id="md-chart-card">
+        <div class="card-header">
+          <div class="card-title" id="md-chart-title">Candlestick Chart</div>
+        </div>
+        <div id="md-chart-container" class="candlestick-chart-container"></div>
+      </div>
+
+      <!-- Data Table -->
+      <div class="card" style="margin-top: 20px; display: none;" id="md-table-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">OHLCV Data</div>
+            <div class="card-subtitle" id="md-table-subtitle"></div>
+          </div>
+        </div>
+        <div class="table-wrapper" style="max-height: 500px; overflow-y: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Open</th>
+                <th>High</th>
+                <th>Low</th>
+                <th>Close</th>
+                <th>Volume</th>
+              </tr>
+            </thead>
+            <tbody id="md-data-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== SETTINGS TAB ========== -->
+    <div class="tab-content" id="view-settings">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Settings</h1>
+          <p class="section-description">Configure risk management, position limits, and indicator defaults</p>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button class="btn btn-ghost btn-sm" id="btn-reset-settings">↻ Reset to Defaults</button>
+          <button class="btn btn-primary" id="btn-save-settings">💾 Save Settings</button>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+
+        <!-- Risk Management -->
+        <div class="card settings-section">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🛡️ Risk Management</div>
+              <div class="card-subtitle">Control your per-trade and portfolio risk</div>
+            </div>
+          </div>
+          <div class="settings-fields">
+            <div class="setting-row">
+              <div class="setting-info">
+                <label class="setting-label" for="set-risk-per-trade">Risk Per Trade</label>
+                <span class="setting-hint">Fraction of portfolio risked per trade</span>
+              </div>
+              <div class="setting-input-group">
+                <input class="form-input setting-input" id="set-risk-per-trade" type="number" step="0.005" min="0.001" max="0.2">
+                <span class="setting-unit">%</span>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info">
+                <label class="setting-label" for="set-stop-loss">Stop Loss</label>
+                <span class="setting-hint">Auto-sell if price drops this %</span>
+              </div>
+              <div class="setting-input-group">
+                <input class="form-input setting-input" id="set-stop-loss" type="number" step="0.005" min="0.005" max="0.5">
+                <span class="setting-unit">%</span>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info">
+                <label class="setting-label" for="set-take-profit">Take Profit</label>
+                <span class="setting-hint">Auto-sell if price rises this %</span>
+              </div>
+              <div class="setting-input-group">
+                <input class="form-input setting-input" id="set-take-profit" type="number" step="0.005" min="0.005" max="1.0">
+                <span class="setting-unit">%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Position Limits -->
+        <div class="card settings-section">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📏 Position Limits</div>
+              <div class="card-subtitle">Cap exposure and diversification</div>
+            </div>
+          </div>
+          <div class="settings-fields">
+            <div class="setting-row">
+              <div class="setting-info">
+                <label class="setting-label" for="set-max-position-size">Max Shares per Position</label>
+                <span class="setting-hint">Maximum shares per single trade</span>
+              </div>
+              <input class="form-input setting-input" id="set-max-position-size" type="number" min="1" max="10000">
+            </div>
+            <div class="setting-row">
+              <div class="setting-info">
+                <label class="setting-label" for="set-max-positions">Max Open Positions</label>
+                <span class="setting-hint">Maximum concurrent holdings</span>
+              </div>
+              <input class="form-input setting-input" id="set-max-positions" type="number" min="1" max="50">
+            </div>
+          </div>
+        </div>
+
+        <!-- Watchlist -->
+        <div class="card settings-section full-width">
+          <div class="card-header">
+            <div>
+              <div class="card-title">👁️ Watchlist</div>
+              <div class="card-subtitle">Symbols the engine monitors for signals</div>
+            </div>
+          </div>
+          <div class="watchlist-container">
+            <div class="symbol-chips" id="symbol-chips"></div>
+            <div class="watchlist-add">
+              <input class="form-input" id="set-add-symbol" placeholder="Add symbol..." style="width: 140px;">
+              <button class="btn btn-secondary btn-sm" id="btn-add-symbol">+ Add</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Indicator Defaults -->
+        <div class="card settings-section full-width">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📐 Indicator Defaults</div>
+              <div class="card-subtitle">Default parameters shared by strategies</div>
+            </div>
+          </div>
+          <div class="indicator-grid" id="indicator-grid"></div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toast-container"></div>
+
+<script src="/static/app.js"></script>
+
+</body>
+</html>

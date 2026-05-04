@@ -41,6 +41,19 @@ def calculate_bollinger_bands(prices: pd.Series, period: int = 20, std_dev: int 
     lower = sma - (std * std_dev)
     return upper, sma, lower
 
+def is_nr4_bar(df: pd.DataFrame, lookback: int = 4) -> pd.Series:
+    """Return boolean series where True indicates NR4 bar"""
+    ranges = df['high'] - df['low']
+    is_nr4 = pd.Series(False, index=df.index)
+    
+    for i in range(lookback-1, len(df)):
+        current_range = ranges.iloc[i]
+        prev_ranges = ranges.iloc[i-lookback+1:i]  # previous lookback-1 bars
+        if len(prev_ranges) == lookback-1 and current_range < prev_ranges.min():
+            is_nr4.iloc[i] = True
+    
+    return is_nr4
+
 def rsi_strategy(df: pd.DataFrame, config: dict, symbol: str) -> Optional[Tuple[OrderSide, float]]:
     """
     RSI Mean Reversion Strategy
@@ -247,6 +260,44 @@ def momentum_strategy(df: pd.DataFrame, config: dict, symbol: str) -> Optional[T
     
     return None
 
+def nr4_strategy(df: pd.DataFrame, config: dict, symbol: str) -> Optional[Tuple[OrderSide, float]]:
+    """
+    NR4 Breakout Strategy
+    Buy when previous bar is NR4 and current bar closes above NR4 high
+    Sell when previous bar is NR4 and current bar closes below NR4 low
+    """
+    lookback = config.get('nr4_lookback', 4)
+
+    # Need at least lookback+1 bars to check previous bar NR4 and current close
+    if len(df) < lookback + 1:
+        return None
+
+    # Calculate NR4 bars
+    nr4_bars = is_nr4_bar(df, lookback)
+
+    # Check if previous bar (not current) was NR4
+    if len(df) < 2 or not nr4_bars.iloc[-2]:
+        return None
+
+    # Get the NR4 bar (previous bar)
+    nr4_high = df['high'].iloc[-2]
+    nr4_low = df['low'].iloc[-2]
+
+    # Check breakout condition (current close above NR4 high)
+    current_close = df['close'].iloc[-1]
+    breakout_buffer = config.get('nr4_breakout_buffer', 0.0)
+
+    if current_close > nr4_high * (1 + breakout_buffer):
+        strength = config.get('nr4_signal_strength', 0.8)
+        return (OrderSide.BUY, strength)
+
+    # Check breakdown condition (current close below NR4 low)
+    if current_close < nr4_low * (1 - breakout_buffer):
+        strength = config.get('nr4_signal_strength', 0.8)
+        return (OrderSide.SELL, strength)
+
+    return None
+
 # Strategy registry
 STRATEGIES = {
     'rsi': rsi_strategy,
@@ -254,7 +305,8 @@ STRATEGIES = {
     'macd': macd_strategy,
     'bollinger': bollinger_bands_strategy,
     'combined': combined_strategy,
-    'momentum': momentum_strategy
+    'momentum': momentum_strategy,
+    'nr4': nr4_strategy
 }
 
 def get_strategy(name: str):

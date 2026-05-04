@@ -134,7 +134,10 @@ class TradingEngine:
                 "sma_slow": 50,
                 "macd_fast": 12,
                 "macd_slow": 26,
-                "macd_signal": 9
+                "macd_signal": 9,
+                "nr4_lookback": 4,
+                "nr4_breakout_buffer": 0.0,
+                "nr4_signal_strength": 0.8
             }
         }
         
