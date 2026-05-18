@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -c:*)",
+      "Bash(poetry run python3:*)",
+      "mcp__tradier__get_user_profile",
+      "mcp__tradier__get_market_quotes",
+      "mcp__tradier__get_market_calendar",
+      "mcp__tradier__get_gainloss",
+      "Bash(python:*)",
+      "Bash(poetry run:*)",
+      "Bash(poetry install:*)",
+      "mcp__playwright",
+      "Bash(python3 -m json.tool)",
+      "Bash(find:*)",
+      "Bash(claude mcp:*)",
+      "Bash(pip show:*)",
+      "Bash(npm info:*)",
+      "Bash(gh api:*)",
+      "mcp__obsidian__get_server_info",
+      "mcp__obsidian__list_directory",
+      "mcp__obsidian__search_simple"
+    ]
+  }
+}

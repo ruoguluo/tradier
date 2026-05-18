@@ -1,0 +1,15 @@
+{
+  "mcp": {
+    "obsidian": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "github:cupkappu/mcp-obsidian-server"
+      ],
+      "env": {
+        "OBSIDIAN_API_KEY": "92edd23117b710a1bd3323cfa79be7f65df09663e4a9663a191902bbdba5f742"
+      }
+    }
+  }
+}

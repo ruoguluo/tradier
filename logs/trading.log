@@ -1,1 +1,68 @@
 2026-02-02 22:48:43,107 - trading_engine - INFO - TradingEngine initialized (paper=True)
+2026-03-28 18:40:36,156 - trading_engine - INFO - TradingEngine initialized (paper=True)
+2026-03-28 18:40:57,534 - trading_engine - INFO - TradingEngine initialized (paper=True)
+2026-03-28 18:46:41,562 - trading_engine - INFO - TradingEngine initialized (paper=True)
+2026-03-28 18:57:04,183 - trading_engine - INFO - TradingEngine initialized (paper=True)
+2026-03-28 18:57:49,901 - trading_engine - INFO - TradingEngine initialized (paper=True)
+2026-03-28 18:58:03,467 - trading_engine - INFO - TradingEngine initialized (paper=True)
+2026-03-28 18:58:03,467 - trading_engine - INFO - Strategy set
+2026-03-28 18:58:03,468 - trading_engine - ERROR - Failed to get account info: 'Account' object has no attribute 'get_profile'
+2026-03-28 18:58:03,468 - trading_engine - ERROR - Failed to get account info: 'Account' object has no attribute 'get_profile'
+2026-03-28 18:58:03,468 - trading_engine - INFO - Running trading iteration...
+2026-03-28 18:58:04,565 - trading_engine - ERROR - Failed to get positions: 'str' object has no attribute 'get'
+2026-03-28 18:58:05,444 - trading_engine - INFO - Trading iteration complete
+2026-03-28 18:58:06,556 - trading_engine - ERROR - Failed to get positions: 'str' object has no attribute 'get'
+2026-05-03 20:36:02,905 - trading_engine - INFO - TradingEngine initialized (paper=True)
+2026-05-03 20:36:02,905 - web_server - INFO - Trading engine initialized for web server
+2026-05-03 20:36:03,502 - web_server - INFO - Starting Tradier Dashboard at http://localhost:8080
+2026-05-03 20:36:40,113 - trading_engine - ERROR - Failed to get account info: 'Account' object has no attribute 'get_profile'
+2026-05-03 20:36:41,236 - trading_engine - ERROR - Failed to get positions: 'str' object has no attribute 'get'
+2026-05-03 20:38:05,670 - trading_engine - ERROR - Failed to get account info: 'Account' object has no attribute 'get_profile'
+2026-05-03 20:38:06,787 - trading_engine - ERROR - Failed to get positions: 'str' object has no attribute 'get'
+2026-05-03 20:40:25,043 - trading_engine - INFO - TradingEngine initialized (paper=True)
+2026-05-03 20:40:25,043 - web_server - INFO - Trading engine initialized for web server
+2026-05-03 20:40:25,164 - web_server - INFO - Starting Tradier Dashboard at http://localhost:8080
+2026-05-03 20:44:49,736 - trading_engine - ERROR - Failed to get account info: 'Account' object has no attribute 'get_profile'
+2026-05-03 20:44:50,863 - trading_engine - ERROR - Failed to get positions: 'str' object has no attribute 'get'
+2026-05-03 20:45:53,251 - trading_engine - ERROR - Failed to get account info: 'Account' object has no attribute 'get_profile'
+2026-05-03 20:45:54,422 - trading_engine - ERROR - Failed to get positions: 'str' object has no attribute 'get'
+2026-05-03 21:01:59,145 - trading_engine - INFO - TradingEngine initialized (paper=True)
+2026-05-03 21:01:59,145 - web_server - INFO - Trading engine initialized for web server
+2026-05-03 21:01:59,273 - web_server - INFO - Starting Tradier Dashboard at http://localhost:8080
+2026-05-03 21:02:04,186 - trading_engine - ERROR - Failed to get account info: 'Account' object has no attribute 'get_profile'
+2026-05-03 21:02:06,702 - trading_engine - ERROR - Failed to get positions: 'str' object has no attribute 'get'
+2026-05-03 21:07:33,907 - trading_engine - INFO - TradingEngine initialized (paper=True)
+2026-05-03 21:07:33,907 - web_server - INFO - Trading engine initialized for web server
+2026-05-03 21:07:34,026 - web_server - INFO - Starting Tradier Dashboard at http://localhost:8080
+2026-05-03 21:07:58,961 - trading_engine - ERROR - Failed to get account info: 'Account' object has no attribute 'get_profile'
+2026-05-03 21:08:00,122 - trading_engine - ERROR - Failed to get positions: 'str' object has no attribute 'get'
+2026-05-03 21:10:27,244 - trading_engine - ERROR - Failed to get account info: 'Account' object has no attribute 'get_profile'
+2026-05-03 21:10:28,604 - trading_engine - ERROR - Failed to get positions: 'str' object has no attribute 'get'
+2026-05-03 21:12:51,350 - trading_engine - ERROR - Failed to get account info: 'Account' object has no attribute 'get_profile'
+2026-05-03 21:12:52,450 - trading_engine - ERROR - Failed to get positions: 'str' object has no attribute 'get'
+2026-05-03 21:14:33,386 - trading_engine - ERROR - Failed to get account info: 'Account' object has no attribute 'get_profile'
+2026-05-03 21:14:34,519 - trading_engine - ERROR - Failed to get positions: 'str' object has no attribute 'get'
+2026-05-03 21:32:57,011 - trading_engine - INFO - TradingEngine initialized (paper=True)
+2026-05-03 21:32:57,011 - web_server - INFO - Trading engine initialized for web server
+2026-05-03 21:32:57,096 - web_server - INFO - Starting Tradier Dashboard at http://localhost:8080
+2026-05-03 21:33:25,038 - trading_engine - ERROR - Failed to get account info: 'Account' object has no attribute 'get_profile'
+2026-05-03 21:33:26,280 - trading_engine - ERROR - Failed to get positions: 'str' object has no attribute 'get'
+2026-05-03 22:00:24,675 - trading_engine - INFO - TradingEngine initialized (paper=True)
+2026-05-03 22:00:24,675 - web_server - INFO - Trading engine initialized for web server
+2026-05-03 22:00:24,794 - web_server - INFO - Starting Tradier Dashboard at http://localhost:8080
+2026-05-03 22:00:32,303 - trading_engine - INFO - TradingEngine initialized (paper=True)
+2026-05-03 22:00:32,304 - web_server - INFO - Trading engine initialized for web server
+2026-05-03 22:00:32,443 - web_server - INFO - Starting Tradier Dashboard at http://localhost:8080
+2026-05-03 22:00:56,040 - trading_engine - ERROR - Failed to get account info: 'Account' object has no attribute 'get_profile'
+2026-05-03 22:00:58,995 - trading_engine - ERROR - Failed to get positions: 'str' object has no attribute 'get'
+2026-05-04 07:04:04,052 - trading_engine - ERROR - Failed to get account info: 'Account' object has no attribute 'get_profile'
+2026-05-17 18:13:30,174 - trading_engine - INFO - TradingEngine initialized (paper=True)
+2026-05-17 18:13:30,174 - web_server - INFO - Trading engine initialized for web server
+2026-05-17 18:13:30,357 - web_server - INFO - Starting Tradier Dashboard at http://localhost:8080
+2026-05-17 18:13:45,007 - trading_engine - INFO - TradingEngine initialized (paper=True)
+2026-05-17 18:13:45,007 - web_server - INFO - Trading engine initialized for web server
+2026-05-17 18:13:45,073 - web_server - INFO - Starting Tradier Dashboard at http://localhost:8081
+2026-05-17 18:13:49,519 - trading_engine - ERROR - Failed to get account info: 'Account' object has no attribute 'get_profile'
+2026-05-17 18:13:50,742 - trading_engine - ERROR - Failed to get positions: 'str' object has no attribute 'get'
+2026-05-17 18:15:00,276 - trading_engine - ERROR - Failed to get account info: 'Account' object has no attribute 'get_profile'
+2026-05-17 18:15:01,935 - trading_engine - ERROR - Failed to get positions: 'str' object has no attribute 'get'
